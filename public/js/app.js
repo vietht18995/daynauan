@@ -9,6 +9,7 @@ import {
   ORIGIN_FILTERS,
   MEAL_ROLE_LABELS,
 } from './data/recipes.js';
+import { DETAILED_GUIDES } from './data/detailedGuides.js';
 import {
   loadFridge,
   saveFridge,
@@ -66,6 +67,8 @@ const state = {
   detailUseTodayBalance: true,
   detailIngredientFilter: 'all', // 'all' | 'buy' | 'have'
   completedSteps: {},
+  completedPreps: {},
+  stepTimers: {}, // { `${recipeId}:${idx}`: { remainingSec, running, finished, intervalId } }
 
   // PWA Install prompt
   deferredInstallPrompt: null,
@@ -781,24 +784,122 @@ function renderRecipeDetailModal() {
           : ''
       }
 
-      <!-- Cooking Steps -->
-      <h3 class="detail-section-title">Hướng dẫn chế biến chi tiết (bấm từng bước để đánh dấu khi nấu)</h3>
-      <div class="steps-list">
-        ${recipe.steps
+      ${(() => {
+        const guide = DETAILED_GUIDES[recipe.id];
+        const prepList = guide?.prepChecklist || [];
+        const prepDoneSet = state.completedPreps[recipe.id] || {};
+        const prepDoneCount = prepList.filter((_, i) => prepDoneSet[i]).length;
+        const richSteps = guide?.steps || recipe.steps;
+        const doneStepCount = richSteps.filter((_, i) => doneSet[i]).length;
+
+        const prepHtml = prepList.length
+          ? `
+            <div class="prep-box">
+              <div class="prep-box-title">
+                <span>Bước 0 · Chuẩn bị &amp; Sơ chế trước khi bật bếp</span>
+                <span style="font-size:12px;color:var(--green);font-weight:700">${prepDoneCount}/${prepList.length} xong</span>
+              </div>
+              <div class="prep-list">
+                ${prepList
+                  .map((text, idx) => {
+                    const isPrepDone = Boolean(prepDoneSet[idx]);
+                    return `
+                      <label class="prep-item ${isPrepDone ? 'is-done' : ''}">
+                        <input type="checkbox" class="prep-check" data-toggle-prep="${idx}" ${isPrepDone ? 'checked' : ''} />
+                        <span>${esc(text)}</span>
+                      </label>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+          `
+          : '';
+
+        const stepsHtml = richSteps
           .map((st, idx) => {
             const isDone = Boolean(doneSet[idx]);
+            const timerKey = `${recipe.id}:${idx}`;
+            const tObj = state.stepTimers[timerKey];
+            const durMin = Number(st.durationMin) || 0;
+            let timerLabel = durMin > 0 ? `▶ Hẹn ${durMin}p` : '';
+            let timerClass = '';
+            if (tObj) {
+              const mm = String(Math.floor(tObj.remainingSec / 60)).padStart(2, '0');
+              const ss = String(tObj.remainingSec % 60).padStart(2, '0');
+              if (tObj.finished) {
+                timerLabel = '✓ Hết giờ · Đặt lại';
+                timerClass = 'is-finished';
+              } else if (tObj.running) {
+                timerLabel = `⏸ ${mm}:${ss}`;
+                timerClass = 'is-running';
+              } else {
+                timerLabel = `▶ ${mm}:${ss}`;
+              }
+            }
+
+            const actionsHtml = Array.isArray(st.actions)
+              ? `<ol class="step-actions-list">${st.actions.map((a) => `<li>${esc(a)}</li>`).join('')}</ol>`
+              : `<div class="step-detail">${esc(st.detail || '')}</div>`;
+
+            const hasCallouts = st.visualCue || st.caution;
+
             return `
-              <div class="step-card ${isDone ? 'is-done' : ''}" data-toggle-step="${idx}">
-                <span class="step-num">${isDone ? '✓' : idx + 1}</span>
-                <div>
-                  <div class="step-title">${esc(st.title)}</div>
-                  <div class="step-detail">${esc(st.detail)}</div>
+              <div class="step-card ${isDone ? 'is-done' : ''}">
+                <button
+                  type="button"
+                  class="step-num-btn"
+                  data-toggle-step="${idx}"
+                  title="Đánh dấu hoàn thành bước ${idx + 1}"
+                  aria-label="Đánh dấu bước ${idx + 1}"
+                >${isDone ? '✓' : idx + 1}</button>
+                <div class="step-body">
+                  <div class="step-top-row">
+                    <div>
+                      <div class="step-meta-row">
+                        ${st.phase ? `<span class="step-badge step-badge-phase">${esc(st.phase)}</span>` : ''}
+                        ${st.heat ? `<span class="step-badge step-badge-heat">Mức nhiệt: ${esc(st.heat)}</span>` : ''}
+                        ${durMin > 0 ? `<span class="step-badge step-badge-time">Khoảng ${durMin} phút</span>` : ''}
+                      </div>
+                      <div class="step-title" data-toggle-step="${idx}">${esc(st.title)}</div>
+                    </div>
+                    ${
+                      durMin > 0
+                        ? `<button type="button" class="timer-btn ${timerClass}" data-step-timer="${idx}" data-timer-min="${durMin}">${timerLabel}</button>`
+                        : ''
+                    }
+                  </div>
+                  ${actionsHtml}
+                  ${
+                    hasCallouts
+                      ? `
+                    <div class="step-callouts">
+                      ${st.visualCue ? `<div class="step-cue"><strong>✓ Dấu hiệu đạt chuẩn:</strong> ${esc(st.visualCue)}</div>` : ''}
+                      ${st.caution ? `<div class="step-caution"><strong>⚠ Lưu ý tránh lỗi:</strong> ${esc(st.caution)}</div>` : ''}
+                    </div>
+                  `
+                      : ''
+                  }
                 </div>
               </div>
             `;
           })
-          .join('')}
-      </div>
+          .join('');
+
+        const servingHtml = guide?.servingGuide
+          ? `<div class="serving-guide-box"><strong>Thành phẩm &amp; Cách thưởng thức ngon nhất:</strong> ${esc(guide.servingGuide)}</div>`
+          : '';
+
+        return `
+          ${prepHtml}
+          <div class="steps-header-row">
+            <h3 class="detail-section-title" style="margin:0">Hướng dẫn chế biến cầm tay chỉ việc</h3>
+            <span class="steps-progress-pill">Đã hoàn thành ${doneStepCount} / ${richSteps.length} bước</span>
+          </div>
+          <div class="steps-list">${stepsHtml}</div>
+          ${servingHtml}
+        `;
+      })()}
     </div>
 
     <div class="detail-footer-bar">
@@ -866,12 +967,30 @@ function renderRecipeDetailModal() {
     });
   });
 
-  content.querySelectorAll('[data-toggle-step]').forEach((card) => {
-    card.addEventListener('click', () => {
-      const idx = Number(card.dataset.toggleStep);
+  content.querySelectorAll('[data-toggle-prep]').forEach((chk) => {
+    chk.addEventListener('change', () => {
+      const idx = Number(chk.dataset.togglePrep);
+      if (!state.completedPreps[recipe.id]) state.completedPreps[recipe.id] = {};
+      state.completedPreps[recipe.id][idx] = chk.checked;
+      renderRecipeDetailModal();
+    });
+  });
+
+  content.querySelectorAll('[data-toggle-step]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const idx = Number(el.dataset.toggleStep);
       if (!state.completedSteps[recipe.id]) state.completedSteps[recipe.id] = {};
       state.completedSteps[recipe.id][idx] = !state.completedSteps[recipe.id][idx];
       renderRecipeDetailModal();
+    });
+  });
+
+  content.querySelectorAll('[data-step-timer]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const idx = Number(btn.dataset.stepTimer);
+      const mins = Number(btn.dataset.timerMin) || 5;
+      toggleStepTimer(recipe.id, idx, mins, recipe.name);
     });
   });
 
@@ -888,6 +1007,97 @@ function renderRecipeDetailModal() {
       'green'
     );
   });
+}
+
+function playKitchenChime() {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx();
+    [0, 0.22, 0.44].forEach((offset, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = i === 2 ? 1046.5 : 880;
+      gain.gain.setValueAtTime(0.12, ctx.currentTime + offset);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.35);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + offset);
+      osc.stop(ctx.currentTime + offset + 0.36);
+    });
+  } catch {
+    // Audio playback optional if blocked
+  }
+}
+
+function toggleStepTimer(recipeId, stepIdx, durationMin, recipeName) {
+  const key = `${recipeId}:${stepIdx}`;
+  const existing = state.stepTimers[key];
+
+  if (existing && existing.running) {
+    clearInterval(existing.intervalId);
+    existing.running = false;
+    existing.intervalId = null;
+    updateStepTimerButtonUI(recipeId, stepIdx);
+    return;
+  }
+
+  if (existing && existing.finished) {
+    delete state.stepTimers[key];
+    updateStepTimerButtonUI(recipeId, stepIdx, durationMin);
+    return;
+  }
+
+  const timerObj = existing || {
+    remainingSec: Math.round(durationMin * 60),
+    running: false,
+    finished: false,
+    intervalId: null,
+  };
+
+  timerObj.running = true;
+  timerObj.finished = false;
+  timerObj.intervalId = setInterval(() => {
+    timerObj.remainingSec -= 1;
+    if (timerObj.remainingSec <= 0) {
+      timerObj.remainingSec = 0;
+      timerObj.running = false;
+      timerObj.finished = true;
+      clearInterval(timerObj.intervalId);
+      timerObj.intervalId = null;
+      playKitchenChime();
+      showToast(`Hết giờ Bước ${stepIdx + 1} (${recipeName})!`, 'green');
+    }
+    updateStepTimerButtonUI(recipeId, stepIdx, durationMin);
+  }, 1000);
+
+  state.stepTimers[key] = timerObj;
+  updateStepTimerButtonUI(recipeId, stepIdx, durationMin);
+}
+
+function updateStepTimerButtonUI(recipeId, stepIdx, defaultMin = 5) {
+  if (state.openRecipeId !== recipeId) return;
+  const btn = document.querySelector(`#recipe-modal-content [data-step-timer="${stepIdx}"]`);
+  if (!btn) return;
+  const key = `${recipeId}:${stepIdx}`;
+  const tObj = state.stepTimers[key];
+  btn.classList.remove('is-running', 'is-finished');
+  if (!tObj) {
+    btn.textContent = `▶ Hẹn ${defaultMin}p`;
+    return;
+  }
+  const mm = String(Math.floor(tObj.remainingSec / 60)).padStart(2, '0');
+  const ss = String(tObj.remainingSec % 60).padStart(2, '0');
+  if (tObj.finished) {
+    btn.classList.add('is-finished');
+    btn.textContent = '✓ Hết giờ · Đặt lại';
+  } else if (tObj.running) {
+    btn.classList.add('is-running');
+    btn.textContent = `⏸ ${mm}:${ss}`;
+  } else {
+    btn.textContent = `▶ ${mm}:${ss}`;
+  }
 }
 
 // ==================== TAB 2: THỰC ĐƠN HÔM NAY & ĐI CHỢ ====================

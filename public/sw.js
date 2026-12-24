@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bep-nha-pwa-v3';
+const CACHE_NAME = 'bep-nha-pwa-v4';
 
 const PRECACHE_ASSETS = [
   './',
@@ -8,6 +8,11 @@ const PRECACHE_ASSETS = [
   './js/app.js',
   './js/data/ingredients.js',
   './js/data/recipes.js',
+  './js/data/detailedGuides.js',
+  './js/data/guides_vn_north_central.js',
+  './js/data/guides_vn_south_world_asia.js',
+  './js/data/guides_western_hotpot.js',
+  './js/data/guides_soups_bbq.js',
   './js/utils/storage.js',
   './js/utils/portionEngine.js',
   './js/utils/fridgeEngine.js',
