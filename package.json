@@ -1,0 +1,16 @@
+{
+  "name": "bep-nha-pwa",
+  "version": "1.0.0",
+  "description": "Bếp Nhà — Ứng dụng PWA dạy nấu ăn Việt Nam & Thế giới, quản lý tủ lạnh local, tự tính định lượng theo số người & số món, lọc nguyên liệu cần mua kèm đơn giá.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/sw.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

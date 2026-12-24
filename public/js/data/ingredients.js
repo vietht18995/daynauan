@@ -1,0 +1,161 @@
+/**
+ * Danh mục nguyên liệu chuẩn hóa kèm đơn giá tham khảo thị trường Việt Nam (VNĐ).
+ * Người dùng có thể tùy chỉnh lại đơn giá theo chợ/siêu thị địa phương (lưu trong localStorage).
+ */
+
+export const INGREDIENT_CATEGORIES = {
+  meat: { id: 'meat', label: 'Thịt & Gia cầm', short: 'Thịt' },
+  seafood: { id: 'seafood', label: 'Cá & Hải sản', short: 'Hải sản' },
+  veg: { id: 'veg', label: 'Rau củ & Nấm', short: 'Rau củ' },
+  herb: { id: 'herb', label: 'Hành, Tỏi & Rau thơm', short: 'Rau thơm' },
+  egg_dairy: { id: 'egg_dairy', label: 'Trứng, Đậu & Sữa', short: 'Trứng & Đậu' },
+  starch: { id: 'starch', label: 'Gạo, Bún, Phở & Mì', short: 'Tinh bột' },
+  pantry: { id: 'pantry', label: 'Gia vị & Nước chấm', short: 'Gia vị' },
+};
+
+export const INGREDIENTS = [
+  // === THỊT & GIA CẦM ===
+  { id: 'thit_ba_chi', name: 'Thịt ba chỉ heo', category: 'meat', unit: 'g', pricePerRef: 165000, refAmount: 1000, refLabel: '165.000đ / kg', defaultAddQty: 500 },
+  { id: 'thit_nac_vai', name: 'Thịt nạc vai / thịt xay', category: 'meat', unit: 'g', pricePerRef: 145000, refAmount: 1000, refLabel: '145.000đ / kg', defaultAddQty: 400 },
+  { id: 'suon_non', name: 'Sườn non heo', category: 'meat', unit: 'g', pricePerRef: 185000, refAmount: 1000, refLabel: '185.000đ / kg', defaultAddQty: 500 },
+  { id: 'suon_cot_let', name: 'Sườn cốt lết heo', category: 'meat', unit: 'g', pricePerRef: 155000, refAmount: 1000, refLabel: '155.000đ / kg', defaultAddQty: 400 },
+  { id: 'xuong_ong_heo', name: 'Xương ống heo', category: 'meat', unit: 'g', pricePerRef: 95000, refAmount: 1000, refLabel: '95.000đ / kg', defaultAddQty: 500 },
+  { id: 'cha_lua', name: 'Chả lụa / Giò lụa', category: 'meat', unit: 'g', pricePerRef: 180000, refAmount: 1000, refLabel: '180.000đ / kg', defaultAddQty: 250 },
+  { id: 'lap_xuong', name: 'Lạp xưởng', category: 'meat', unit: 'g', pricePerRef: 220000, refAmount: 1000, refLabel: '220.000đ / kg', defaultAddQty: 200 },
+  { id: 'thit_bo_than', name: 'Thịt bò thăn / bắp bò', category: 'meat', unit: 'g', pricePerRef: 295000, refAmount: 1000, refLabel: '295.000đ / kg', defaultAddQty: 300 },
+  { id: 'thit_bo_nam', name: 'Thịt nạm / gầu bò', category: 'meat', unit: 'g', pricePerRef: 245000, refAmount: 1000, refLabel: '245.000đ / kg', defaultAddQty: 400 },
+  { id: 'thit_bo_bam', name: 'Thịt bò bằm', category: 'meat', unit: 'g', pricePerRef: 265000, refAmount: 1000, refLabel: '265.000đ / kg', defaultAddQty: 300 },
+  { id: 'xuong_bo', name: 'Xương ống bò', category: 'meat', unit: 'g', pricePerRef: 110000, refAmount: 1000, refLabel: '110.000đ / kg', defaultAddQty: 800 },
+  { id: 'thit_ga_ta', name: 'Thịt gà ta (đùi / nửa con)', category: 'meat', unit: 'g', pricePerRef: 145000, refAmount: 1000, refLabel: '145.000đ / kg', defaultAddQty: 600 },
+  { id: 'uc_ga', name: 'Ức gà phi lê', category: 'meat', unit: 'g', pricePerRef: 105000, refAmount: 1000, refLabel: '105.000đ / kg', defaultAddQty: 400 },
+  { id: 'thit_xong_khoi', name: 'Thịt ba chỉ xông khói (Bacon)', category: 'meat', unit: 'g', pricePerRef: 280000, refAmount: 1000, refLabel: '280.000đ / kg', defaultAddQty: 200 },
+
+  // === CÁ & HẢI SẢN ===
+  { id: 'ca_loc', name: 'Cá lóc (cá quả) cắt khúc', category: 'seafood', unit: 'g', pricePerRef: 135000, refAmount: 1000, refLabel: '135.000đ / kg', defaultAddQty: 500 },
+  { id: 'ca_lang', name: 'Cá lăng / cá basa phi lê', category: 'seafood', unit: 'g', pricePerRef: 175000, refAmount: 1000, refLabel: '175.000đ / kg', defaultAddQty: 400 },
+  { id: 'ca_nuc', name: 'Cá nục tươi', category: 'seafood', unit: 'g', pricePerRef: 90000, refAmount: 1000, refLabel: '90.000đ / kg', defaultAddQty: 500 },
+  { id: 'tom_su', name: 'Tôm sú / tôm thẻ tươi', category: 'seafood', unit: 'g', pricePerRef: 240000, refAmount: 1000, refLabel: '240.000đ / kg', defaultAddQty: 300 },
+  { id: 'ngao_tuoi', name: 'Ngao (nghêu) tươi', category: 'seafood', unit: 'g', pricePerRef: 48000, refAmount: 1000, refLabel: '48.000đ / kg', defaultAddQty: 500 },
+  { id: 'muc_ong', name: 'Mực ống tươi', category: 'seafood', unit: 'g', pricePerRef: 260000, refAmount: 1000, refLabel: '260.000đ / kg', defaultAddQty: 300 },
+  { id: 'tom_kho', name: 'Tôm khô', category: 'seafood', unit: 'g', pricePerRef: 65000, refAmount: 100, refLabel: '65.000đ / 100g', defaultAddQty: 50 },
+
+  // === RAU CỦ & NẤM ===
+  { id: 'rau_muong', name: 'Rau muống', category: 'veg', unit: 'g', pricePerRef: 15000, refAmount: 500, refLabel: '15.000đ / bó 500g', defaultAddQty: 500 },
+  { id: 'ca_chua', name: 'Cà chua', category: 'veg', unit: 'g', pricePerRef: 30000, refAmount: 1000, refLabel: '30.000đ / kg', defaultAddQty: 400 },
+  { id: 'ca_rot', name: 'Cà rốt', category: 'veg', unit: 'g', pricePerRef: 25000, refAmount: 1000, refLabel: '25.000đ / kg', defaultAddQty: 300 },
+  { id: 'khoai_tay', name: 'Khoai tây', category: 'veg', unit: 'g', pricePerRef: 32000, refAmount: 1000, refLabel: '32.000đ / kg', defaultAddQty: 400 },
+  { id: 'hanh_tay', name: 'Hành tây', category: 'veg', unit: 'g', pricePerRef: 30000, refAmount: 1000, refLabel: '30.000đ / kg', defaultAddQty: 300 },
+  { id: 'dua_thom', name: 'Dứa (thơm)', category: 'veg', unit: 'g', pricePerRef: 25000, refAmount: 500, refLabel: '25.000đ / quả', defaultAddQty: 300 },
+  { id: 'dau_bap', name: 'Đậu bắp', category: 'veg', unit: 'g', pricePerRef: 35000, refAmount: 1000, refLabel: '35.000đ / kg', defaultAddQty: 200 },
+  { id: 'gia_do', name: 'Giá đỗ', category: 'veg', unit: 'g', pricePerRef: 12000, refAmount: 300, refLabel: '12.000đ / 300g', defaultAddQty: 200 },
+  { id: 'bac_ha', name: 'Dọc mùng (bạc hà)', category: 'veg', unit: 'g', pricePerRef: 20000, refAmount: 500, refLabel: '20.000đ / 500g', defaultAddQty: 200 },
+  { id: 'dua_leo', name: 'Dưa leo (dưa chuột)', category: 'veg', unit: 'g', pricePerRef: 24000, refAmount: 1000, refLabel: '24.000đ / kg', defaultAddQty: 300 },
+  { id: 'xa_lach', name: 'Rau xà lách & rau sống', category: 'veg', unit: 'g', pricePerRef: 40000, refAmount: 1000, refLabel: '40.000đ / kg', defaultAddQty: 300 },
+  { id: 'kho_qua', name: 'Khổ qua (mướp đắng)', category: 'veg', unit: 'g', pricePerRef: 32000, refAmount: 1000, refLabel: '32.000đ / kg', defaultAddQty: 400 },
+  { id: 'bi_do', name: 'Bí đỏ', category: 'veg', unit: 'g', pricePerRef: 26000, refAmount: 1000, refLabel: '26.000đ / kg', defaultAddQty: 500 },
+  { id: 'kim_chi', name: 'Kim chi cải thảo', category: 'veg', unit: 'g', pricePerRef: 45000, refAmount: 500, refLabel: '45.000đ / hộp 500g', defaultAddQty: 300 },
+  { id: 'xoai_xanh', name: 'Xoài xanh', category: 'veg', unit: 'g', pricePerRef: 35000, refAmount: 1000, refLabel: '35.000đ / kg', defaultAddQty: 400 },
+  { id: 'du_du_xanh', name: 'Đu đủ xanh / su hào', category: 'veg', unit: 'g', pricePerRef: 25000, refAmount: 1000, refLabel: '25.000đ / kg', defaultAddQty: 300 },
+  { id: 'cai_bo_xoi', name: 'Cải bó xôi / cải ngọt', category: 'veg', unit: 'g', pricePerRef: 30000, refAmount: 500, refLabel: '30.000đ / 500g', defaultAddQty: 300 },
+  { id: 'dau_ha_lan', name: 'Đậu Hà Lan & bắp hạt', category: 'veg', unit: 'g', pricePerRef: 35000, refAmount: 300, refLabel: '35.000đ / túi 300g', defaultAddQty: 150 },
+  { id: 'nam_huong', name: 'Nấm hương khô / nấm đông cô', category: 'veg', unit: 'g', pricePerRef: 45000, refAmount: 100, refLabel: '45.000đ / 100g', defaultAddQty: 50 },
+  { id: 'moc_nhi', name: 'Mộc nhĩ (nấm mèo)', category: 'veg', unit: 'g', pricePerRef: 25000, refAmount: 100, refLabel: '25.000đ / 100g', defaultAddQty: 50 },
+  { id: 'nam_rom', name: 'Nấm rơm / nấm đùi gà', category: 'veg', unit: 'g', pricePerRef: 40000, refAmount: 300, refLabel: '40.000đ / 300g', defaultAddQty: 200 },
+  { id: 'bap_chuoi', name: 'Bắp chuối bào / rau muống chẻ', category: 'veg', unit: 'g', pricePerRef: 18000, refAmount: 300, refLabel: '18.000đ / 300g', defaultAddQty: 200 },
+  { id: 'ot_chuong', name: 'Ớt chuông', category: 'veg', unit: 'g', pricePerRef: 55000, refAmount: 1000, refLabel: '55.000đ / kg', defaultAddQty: 200 },
+
+  // === HÀNH, TỎI & RAU THƠM ===
+  { id: 'hanh_tim', name: 'Hành tím khô', category: 'herb', unit: 'g', pricePerRef: 55000, refAmount: 1000, refLabel: '55.000đ / kg', defaultAddQty: 100, isStaple: true },
+  { id: 'toi', name: 'Tỏi củ', category: 'herb', unit: 'g', pricePerRef: 65000, refAmount: 1000, refLabel: '65.000đ / kg', defaultAddQty: 100, isStaple: true },
+  { id: 'hanh_la', name: 'Hành lá & ngò rí', category: 'herb', unit: 'g', pricePerRef: 10000, refAmount: 100, refLabel: '10.000đ / 100g', defaultAddQty: 100 },
+  { id: 'gung', name: 'Gừng tươi', category: 'herb', unit: 'g', pricePerRef: 45000, refAmount: 1000, refLabel: '45.000đ / kg', defaultAddQty: 100, isStaple: true },
+  { id: 'sa_cay', name: 'Sả cây tươi', category: 'herb', unit: 'g', pricePerRef: 25000, refAmount: 500, refLabel: '25.000đ / 500g', defaultAddQty: 100 },
+  { id: 'rieng', name: 'Củ riềng tươi', category: 'herb', unit: 'g', pricePerRef: 35000, refAmount: 500, refLabel: '35.000đ / 500g', defaultAddQty: 100 },
+  { id: 'nghe_tuoi', name: 'Nghệ tươi / bột nghệ', category: 'herb', unit: 'g', pricePerRef: 30000, refAmount: 200, refLabel: '30.000đ / 200g', defaultAddQty: 50 },
+  { id: 'ot_tuoi', name: 'Ớt tươi', category: 'herb', unit: 'g', pricePerRef: 10000, refAmount: 100, refLabel: '10.000đ / 100g', defaultAddQty: 50, isStaple: true },
+  { id: 'chanh_tuoi', name: 'Chanh tươi', category: 'herb', unit: 'quả', pricePerRef: 15000, refAmount: 5, refLabel: '3.000đ / quả', defaultAddQty: 4, isStaple: true },
+  { id: 'thi_la', name: 'Rau thì là', category: 'herb', unit: 'g', pricePerRef: 10000, refAmount: 100, refLabel: '10.000đ / 100g', defaultAddQty: 100 },
+  { id: 'la_chanh', name: 'Lá chanh tươi', category: 'herb', unit: 'g', pricePerRef: 10000, refAmount: 50, refLabel: '10.000đ / 50g', defaultAddQty: 30 },
+  { id: 'rau_thom_tong_hop', name: 'Rau thơm (húng quế, ngò gai, tía tô)', category: 'herb', unit: 'g', pricePerRef: 15000, refAmount: 150, refLabel: '15.000đ / mớ', defaultAddQty: 150 },
+  { id: 'he_la', name: 'Lá hẹ', category: 'herb', unit: 'g', pricePerRef: 10000, refAmount: 100, refLabel: '10.000đ / 100g', defaultAddQty: 100 },
+  { id: 'huong_thao', name: 'Lá hương thảo (Rosemary) / Basil', category: 'herb', unit: 'g', pricePerRef: 20000, refAmount: 30, refLabel: '20.000đ / gói 30g', defaultAddQty: 20 },
+
+  // === TRỨNG, ĐẬU & SỮA ===
+  { id: 'trung_ga', name: 'Trứng gà ta / công nghiệp', category: 'egg_dairy', unit: 'quả', pricePerRef: 40000, refAmount: 10, refLabel: '4.000đ / quả', defaultAddQty: 6 },
+  { id: 'trung_vit', name: 'Trứng vịt', category: 'egg_dairy', unit: 'quả', pricePerRef: 45000, refAmount: 10, refLabel: '4.500đ / quả', defaultAddQty: 6 },
+  { id: 'dau_phu', name: 'Đậu phụ (đậu hũ trắng)', category: 'egg_dairy', unit: 'g', pricePerRef: 18000, refAmount: 300, refLabel: '18.000đ / 300g', defaultAddQty: 300 },
+  { id: 'dau_hu_non', name: 'Đậu hũ non', category: 'egg_dairy', unit: 'g', pricePerRef: 15000, refAmount: 300, refLabel: '15.000đ / hộp 300g', defaultAddQty: 300 },
+  { id: 'bo_lat', name: 'Bơ lạt (Unsalted Butter)', category: 'egg_dairy', unit: 'g', pricePerRef: 65000, refAmount: 200, refLabel: '65.000đ / 200g', defaultAddQty: 100 },
+  { id: 'kem_tuoi', name: 'Kem tươi (Whipping Cream)', category: 'egg_dairy', unit: 'ml', pricePerRef: 58000, refAmount: 250, refLabel: '58.000đ / 250ml', defaultAddQty: 200 },
+  { id: 'pho_mai_parmesan', name: 'Phô mai Parmesan bào', category: 'egg_dairy', unit: 'g', pricePerRef: 85000, refAmount: 100, refLabel: '85.000đ / 100g', defaultAddQty: 80 },
+  { id: 'nuoc_cot_dua', name: 'Nước dừa tươi / nước cốt dừa', category: 'egg_dairy', unit: 'ml', pricePerRef: 22000, refAmount: 400, refLabel: '22.000đ / 400ml', defaultAddQty: 400 },
+  { id: 'dau_phong', name: 'Đậu phộng (lạc rang)', category: 'egg_dairy', unit: 'g', pricePerRef: 30000, refAmount: 300, refLabel: '30.000đ / 300g', defaultAddQty: 150 },
+
+  // === GẠO, BÚN, PHỞ & MÌ ===
+  { id: 'gao_tam', name: 'Gạo thơm / gạo tấm', category: 'starch', unit: 'g', pricePerRef: 28000, refAmount: 1000, refLabel: '28.000đ / kg', defaultAddQty: 1000, isStaple: true },
+  { id: 'banh_pho', name: 'Bánh phở tươi', category: 'starch', unit: 'g', pricePerRef: 24000, refAmount: 1000, refLabel: '24.000đ / kg', defaultAddQty: 500 },
+  { id: 'bun_tuoi', name: 'Bún tươi', category: 'starch', unit: 'g', pricePerRef: 20000, refAmount: 1000, refLabel: '20.000đ / kg', defaultAddQty: 500 },
+  { id: 'mi_quang', name: 'Sợi mì Quảng', category: 'starch', unit: 'g', pricePerRef: 28000, refAmount: 1000, refLabel: '28.000đ / kg', defaultAddQty: 500 },
+  { id: 'banh_trang_nem', name: 'Bánh đa nem / bánh tráng cuốn', category: 'starch', unit: 'gói', pricePerRef: 18000, refAmount: 1, refLabel: '18.000đ / gói', defaultAddQty: 1 },
+  { id: 'mien_dong', name: 'Miến dong', category: 'starch', unit: 'g', pricePerRef: 32000, refAmount: 250, refLabel: '32.000đ / 250g', defaultAddQty: 100 },
+  { id: 'bot_banh_xeo', name: 'Bột bánh xèo pha sẵn', category: 'starch', unit: 'g', pricePerRef: 26000, refAmount: 400, refLabel: '26.000đ / gói 400g', defaultAddQty: 400 },
+  { id: 'banh_mi', name: 'Bánh mì ổ giòn', category: 'starch', unit: 'ổ', pricePerRef: 5000, refAmount: 1, refLabel: '5.000đ / ổ', defaultAddQty: 2 },
+  { id: 'mi_spaghetti', name: 'Mì Ý Spaghetti khô', category: 'starch', unit: 'g', pricePerRef: 38000, refAmount: 500, refLabel: '38.000đ / gói 500g', defaultAddQty: 500 },
+  { id: 'mi_ramen', name: 'Mì Ramen tươi / khô', category: 'starch', unit: 'g', pricePerRef: 45000, refAmount: 300, refLabel: '45.000đ / 300g', defaultAddQty: 300 },
+  { id: 'hu_tieu_kho', name: 'Bánh phở khô / sợi Pad Thái', category: 'starch', unit: 'g', pricePerRef: 32000, refAmount: 400, refLabel: '32.000đ / gói 400g', defaultAddQty: 300 },
+  { id: 'bot_chien_xu', name: 'Bột chiên xù (Panko) & bột mì', category: 'starch', unit: 'g', pricePerRef: 24000, refAmount: 200, refLabel: '24.000đ / 200g', defaultAddQty: 200 },
+
+  // === GIA VỊ & NƯỚC CHẤM ===
+  { id: 'nuoc_mam', name: 'Nước mắm ngon', category: 'pantry', unit: 'ml', pricePerRef: 55000, refAmount: 500, refLabel: '55.000đ / chai 500ml', defaultAddQty: 250, isStaple: true },
+  { id: 'nuoc_tuong', name: 'Nước tương (xì dầu)', category: 'pantry', unit: 'ml', pricePerRef: 28000, refAmount: 500, refLabel: '28.000đ / chai 500ml', defaultAddQty: 250, isStaple: true },
+  { id: 'dau_hao', name: 'Dầu hào', category: 'pantry', unit: 'ml', pricePerRef: 35000, refAmount: 350, refLabel: '35.000đ / chai 350ml', defaultAddQty: 200, isStaple: true },
+  { id: 'dau_an', name: 'Dầu ăn thực vật', category: 'pantry', unit: 'ml', pricePerRef: 52000, refAmount: 1000, refLabel: '52.000đ / lít', defaultAddQty: 500, isStaple: true },
+  { id: 'dau_oliu', name: 'Dầu ô liu nguyên chất', category: 'pantry', unit: 'ml', pricePerRef: 135000, refAmount: 500, refLabel: '135.000đ / 500ml', defaultAddQty: 200 },
+  { id: 'duong', name: 'Đường cát / đường phèn', category: 'pantry', unit: 'g', pricePerRef: 28000, refAmount: 1000, refLabel: '28.000đ / kg', defaultAddQty: 500, isStaple: true },
+  { id: 'muoi', name: 'Muối & hạt nêm', category: 'pantry', unit: 'g', pricePerRef: 35000, refAmount: 500, refLabel: '35.000đ / 500g', defaultAddQty: 300, isStaple: true },
+  { id: 'tieu_xay', name: 'Tiêu đen xay', category: 'pantry', unit: 'g', pricePerRef: 35000, refAmount: 100, refLabel: '35.000đ / 100g', defaultAddQty: 50, isStaple: true },
+  { id: 'giam_gao', name: 'Giấm gạo / nước cốt me', category: 'pantry', unit: 'ml', pricePerRef: 22000, refAmount: 400, refLabel: '22.000đ / chai 400ml', defaultAddQty: 200, isStaple: true },
+  { id: 'me_chua', name: 'Me vắt chua', category: 'pantry', unit: 'g', pricePerRef: 20000, refAmount: 200, refLabel: '20.000đ / 200g', defaultAddQty: 100 },
+  { id: 'mam_ruoc', name: 'Mắm ruốc Huế', category: 'pantry', unit: 'g', pricePerRef: 42000, refAmount: 250, refLabel: '42.000đ / hũ 250g', defaultAddQty: 100 },
+  { id: 'mam_tom', name: 'Mắm tôm', category: 'pantry', unit: 'ml', pricePerRef: 28000, refAmount: 250, refLabel: '28.000đ / chai 250ml', defaultAddQty: 100 },
+  { id: 'gia_vi_pho', name: 'Gói thảo mộc phở (quế, hồi, thảo quả)', category: 'pantry', unit: 'gói', pricePerRef: 15000, refAmount: 1, refLabel: '15.000đ / gói', defaultAddQty: 1 },
+  { id: 'gia_vi_bo_kho', name: 'Gói gia vị bò kho / dầu điều', category: 'pantry', unit: 'gói', pricePerRef: 12000, refAmount: 1, refLabel: '12.000đ / gói', defaultAddQty: 1 },
+  { id: 'vien_ca_ri_nhat', name: 'Viên sốt cà ri Nhật (Golden Curry)', category: 'pantry', unit: 'g', pricePerRef: 72000, refAmount: 198, refLabel: '72.000đ / hộp 198g', defaultAddQty: 100 },
+  { id: 'tuong_ot_gochujang', name: 'Tương ớt Hàn Quốc (Gochujang)', category: 'pantry', unit: 'g', pricePerRef: 68000, refAmount: 500, refLabel: '68.000đ / hộp 500g', defaultAddQty: 200 },
+  { id: 'dau_me', name: 'Dầu mè thơm', category: 'pantry', unit: 'ml', pricePerRef: 55000, refAmount: 250, refLabel: '55.000đ / 250ml', defaultAddQty: 100 },
+  { id: 'sot_tom_yum', name: 'Sốt lẩu Tom Yum Thái', category: 'pantry', unit: 'g', pricePerRef: 58000, refAmount: 227, refLabel: '58.000đ / hũ 227g', defaultAddQty: 100 },
+  { id: 'tuong_dau_tu_xuyen', name: 'Tương đậu cay Tứ Xuyên (Doubanjiang)', category: 'pantry', unit: 'g', pricePerRef: 55000, refAmount: 250, refLabel: '55.000đ / hũ 250g', defaultAddQty: 100 },
+  { id: 'sot_ca_chua_y', name: 'Sốt cà chua nghiền Ý (Passata/Paste)', category: 'pantry', unit: 'g', pricePerRef: 48000, refAmount: 400, refLabel: '48.000đ / lon 400g', defaultAddQty: 200 },
+  { id: 'sot_mayonnaise', name: 'Sốt Mayonnaise & tương ớt', category: 'pantry', unit: 'g', pricePerRef: 38000, refAmount: 260, refLabel: '38.000đ / chai 260g', defaultAddQty: 150 },
+  { id: 'mat_ong', name: 'Mật ong nguyên chất', category: 'pantry', unit: 'ml', pricePerRef: 95000, refAmount: 300, refLabel: '95.000đ / 300ml', defaultAddQty: 150 },
+  { id: 'mirin', name: 'Rượu Mirin / rượu nấu ăn Nhật', category: 'pantry', unit: 'ml', pricePerRef: 68000, refAmount: 400, refLabel: '68.000đ / 400ml', defaultAddQty: 150 },
+  { id: 'tuong_den', name: 'Tương đen / tương hột', category: 'pantry', unit: 'g', pricePerRef: 25000, refAmount: 250, refLabel: '25.000đ / hũ 250g', defaultAddQty: 150 },
+];
+
+export const INGREDIENT_MAP = Object.fromEntries(INGREDIENTS.map((item) => [item.id, item]));
+
+/**
+ * Bộ đồ cơ bản thường có sẵn trong bếp gia đình Việt — cho phép thêm nhanh 1 bấm vào tủ lạnh local.
+ */
+export const STARTER_FRIDGE_BUNDLE = [
+  { id: 'gao_tam', amount: 2000 },
+  { id: 'trung_ga', amount: 10 },
+  { id: 'thit_ba_chi', amount: 500 },
+  { id: 'ca_chua', amount: 400 },
+  { id: 'rau_muong', amount: 500 },
+  { id: 'dau_phu', amount: 300 },
+  { id: 'hanh_la', amount: 100 },
+  { id: 'hanh_tim', amount: 150 },
+  { id: 'toi', amount: 150 },
+  { id: 'gung', amount: 100 },
+  { id: 'ot_tuoi', amount: 50 },
+  { id: 'chanh_tuoi', amount: 4 },
+  { id: 'nuoc_mam', amount: 400 },
+  { id: 'nuoc_tuong', amount: 300 },
+  { id: 'dau_hao', amount: 250 },
+  { id: 'dau_an', amount: 700 },
+  { id: 'duong', amount: 500 },
+  { id: 'muoi', amount: 400 },
+  { id: 'tieu_xay', amount: 80 },
+  { id: 'giam_gao', amount: 250 },
+];

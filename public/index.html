@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Bếp Nhà — Dạy Nấu Ăn Việt Nam &amp; Thế Giới · Tủ Lạnh Thông Minh</title>
+  <meta
+    name="description"
+    content="Ứng dụng dạy nấu ăn món Việt Nam 3 miền và thế giới. Tích hợp tủ lạnh local, tự lọc nguyên liệu có sẵn và cần đi chợ kèm đơn giá, tự động cân đối định lượng theo số người ăn và số món nấu hôm nay."
+  />
+  <meta name="theme-color" content="#C2412D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Bếp Nhà" />
+
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/icons/favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar" id="topbar">
+      <div class="container topbar-inner">
+        <a href="#recipes" class="brand" id="brand-home" aria-label="Bếp Nhà Trang Chủ">
+          <img src="/icons/icon-192.png" alt="Logo Bếp Nhà" class="brand-logo" width="40" height="40" />
+          <div class="brand-text">
+            <span class="brand-name">Bếp Nhà</span>
+            <span class="brand-tagline">Việt Nam &amp; Thế giới</span>
+          </div>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Điều hướng chính">
+          <button type="button" class="nav-link is-active" data-tab="recipes" id="nav-desktop-recipes">
+            Khám phá món
+          </button>
+          <button type="button" class="nav-link" data-tab="today" id="nav-desktop-today">
+            Thực đơn hôm nay
+            <span class="nav-badge" id="badge-desktop-today" hidden>0</span>
+          </button>
+          <button type="button" class="nav-link" data-tab="suggest" id="nav-desktop-suggest">
+            Gợi ý từ tủ lạnh
+          </button>
+          <button type="button" class="nav-link" data-tab="fridge" id="nav-desktop-fridge">
+            Tủ lạnh local
+            <span class="nav-badge nav-badge-green" id="badge-desktop-fridge">0</span>
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <div class="people-quick-control" title="Số người ăn mặc định hôm nay">
+            <span class="people-label">Khẩu phần:</span>
+            <button type="button" class="stepper-btn" id="global-people-dec" aria-label="Giảm số người">−</button>
+            <span class="people-value" id="global-people-val">4 người</span>
+            <button type="button" class="stepper-btn" id="global-people-inc" aria-label="Tăng số người">+</button>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-install" id="btn-install-pwa" title="Cài đặt ứng dụng lên máy như app gốc">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span id="btn-install-label">Cài đặt App</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Offline / PWA Install Status Banner (contextual) -->
+    <div class="install-banner" id="install-banner" hidden>
+      <div class="container install-banner-inner">
+        <div class="install-banner-copy">
+          <strong>Cài đặt Bếp Nhà lên máy tính hoặc điện thoại</strong>
+          <span>Mở trực tiếp từ màn hình chính, lưu tủ lạnh offline và dùng như ứng dụng Chrome gốc.</span>
+        </div>
+        <div class="install-banner-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="banner-install-now">Cài đặt ngay</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="banner-install-dismiss">Để sau</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Views -->
+    <main class="main-content" id="main-content">
+      <!-- TAB 1: KHÁM PHÁ MÓN ĂN -->
+      <section class="tab-view is-active" id="view-recipes" aria-label="Khám phá công thức nấu ăn">
+        <!-- Editorial Hero -->
+        <div class="container">
+          <div class="hero-card">
+            <div class="hero-content">
+              <span class="hero-kicker">Cẩm nang bếp gia đình</span>
+              <h1 class="hero-title">Hôm nay nấu món gì ngon, đủ vị và vừa vặn?</h1>
+              <p class="hero-desc">
+                Tổng hợp tinh hoa món Việt Nam 3 miền và ẩm thực thế giới. Chọn món để xem ngay nguyên liệu có sẵn trong tủ lạnh, đồ cần đi chợ kèm đơn giá và tự cân đối định lượng theo số người ăn.
+              </p>
+              <div class="hero-cta-row">
+                <button type="button" class="btn btn-primary" id="hero-go-suggest">
+                  Gợi ý món từ tủ lạnh
+                </button>
+                <button type="button" class="btn btn-secondary" id="hero-open-add-recipe">
+                  + Thêm công thức mới
+                </button>
+                <button type="button" class="btn btn-ghost" id="hero-open-prices">
+                  Bảng đơn giá chợ
+                </button>
+              </div>
+              <div class="hero-stats" id="hero-stats">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+            <div class="hero-media">
+              <img src="/assets/hero_feast.jpg" alt="Mâm cơm gia đình Việt Nam ấm cúng" loading="eager" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Search & Filters -->
+        <div class="container">
+          <div class="filter-bar">
+            <div class="search-box">
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="recipe-search-input"
+                class="search-input"
+                placeholder="Tìm món ăn hoặc nguyên liệu (VD: Phở, Thịt ba chỉ, Tôm, Kim chi...)"
+                autocomplete="off"
+              />
+              <button type="button" class="search-clear" id="recipe-search-clear" hidden aria-label="Xóa từ khóa">×</button>
+            </div>
+
+            <div class="filter-controls-inline">
+              <select id="recipe-sort-select" class="select-input" aria-label="Sắp xếp công thức">
+                <option value="featured">Sắp xếp: Nổi bật</option>
+                <option value="fridge_match">Ưu tiên hợp tủ lạnh nhất</option>
+                <option value="lowest_buy_cost">Tiền đi chợ thêm ít nhất</option>
+                <option value="quickest">Nấu nhanh nhất</option>
+                <option value="lowest_total_cost">Chi phí món tiết kiệm nhất</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Origin / Region Pills -->
+          <div class="pill-group" id="origin-filter-pills" role="tablist" aria-label="Lọc theo vùng miền và quốc gia"></div>
+
+          <!-- Cooking Method Pills -->
+          <div class="pill-group pill-group-subtle" id="method-filter-pills" role="tablist" aria-label="Lọc theo cách nấu"></div>
+
+          <!-- Result Count & Active Meal Info -->
+          <div class="results-meta" id="recipes-results-meta"></div>
+
+          <!-- Recipe Grid -->
+          <div class="recipe-grid" id="recipe-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: THỰC ĐƠN HÔM NAY & ĐI CHỢ -->
+      <section class="tab-view" id="view-today" aria-label="Thực đơn hôm nay và danh sách đi chợ" hidden>
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Thực đơn hôm nay &amp; Đi chợ thông minh</h2>
+              <p class="section-subtitle">
+                Tăng giảm số người ăn riêng cho từng món. Hệ thống tự cân đối định lượng vừa đủ theo tổng số món nấu trong ngày và tách sẵn đồ có trong tủ lạnh.
+              </p>
+            </div>
+            <div class="section-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-today-auto-combo">
+                Gợi ý mâm cơm 3 món
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-today-clear">
+                Xóa thực đơn
+              </button>
+            </div>
+          </div>
+
+          <div id="today-plan-container"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: GỢI Ý MÓN TỪ TỦ LẠNH -->
+      <section class="tab-view" id="view-suggest" aria-label="Đề xuất món ăn từ tủ lạnh local" hidden>
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Đề xuất món ăn hôm nay từ tủ lạnh của bạn</h2>
+              <p class="section-subtitle">
+                Tự động phân tích thực phẩm đang có trong tủ lạnh local để xếp hạng món nấu được ngay, ưu tiên nguyên liệu sắp hết hạn và giảm tối đa chi phí mua thêm.
+              </p>
+            </div>
+            <div class="section-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-suggest-manage-fridge">
+                Cập nhật tủ lạnh
+              </button>
+            </div>
+          </div>
+
+          <div id="suggest-container"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: TỦ LẠNH LOCAL -->
+      <section class="tab-view" id="view-fridge" aria-label="Quản lý tủ lạnh local" hidden>
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Tủ lạnh Local của bạn</h2>
+              <p class="section-subtitle">
+                Lưu trực tiếp trên thiết bị của bạn (hoạt động cả khi không có mạng). Thêm thực phẩm vào đây để lọc đồ cần mua và nhận gợi ý món ngon mỗi ngày.
+              </p>
+            </div>
+            <div class="section-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-fridge-starter">
+                + Nạp nhanh đồ bếp cơ bản
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-fridge-prices">
+                Chỉnh đơn giá
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-fridge-backup">
+                Sao lưu / Khôi phục
+              </button>
+            </div>
+          </div>
+
+          <div id="fridge-container"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation Bar (Native PWA Feel) -->
+    <nav class="mobile-nav" aria-label="Điều hướng di động">
+      <button type="button" class="mobile-nav-btn is-active" data-tab="recipes" id="nav-mobile-recipes">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span>Món ăn</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-tab="today" id="nav-mobile-today">
+        <span class="mobile-nav-icon-wrap">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span class="mobile-badge" id="badge-mobile-today" hidden>0</span>
+        </span>
+        <span>Hôm nay</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-tab="suggest" id="nav-mobile-suggest">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+        <span>Gợi ý</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-tab="fridge" id="nav-mobile-fridge">
+        <span class="mobile-nav-icon-wrap">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 6a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6z"></path>
+            <line x1="5" y1="10" x2="19" y2="10"></line>
+            <line x1="9" y1="6" x2="9" y2="6.01"></line>
+            <line x1="9" y1="14" x2="9" y2="17"></line>
+          </svg>
+          <span class="mobile-badge mobile-badge-green" id="badge-mobile-fridge">0</span>
+        </span>
+        <span>Tủ lạnh</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: CHI TIẾT MÓN ĂN -->
+  <div class="modal-backdrop" id="recipe-modal" hidden role="dialog" aria-modal="true" aria-labelledby="recipe-modal-title">
+    <div class="modal-dialog modal-dialog-xl">
+      <button type="button" class="modal-close-float" id="recipe-modal-close" aria-label="Đóng chi tiết món ăn">×</button>
+      <div class="modal-body-scroll" id="recipe-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: BẢNG ĐƠN GIÁ THỊ TRƯỜNG -->
+  <div class="modal-backdrop" id="prices-modal" hidden role="dialog" aria-modal="true" aria-labelledby="prices-modal-title">
+    <div class="modal-dialog modal-dialog-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="prices-modal-title">Bảng đơn giá nguyên liệu tham khảo</h3>
+          <p class="modal-subtitle">Tùy chỉnh giá theo chợ hoặc siêu thị gần nhà bạn — mọi tính toán chi phí món ăn sẽ cập nhật ngay lập tức.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="prices-modal" aria-label="Đóng">×</button>
+      </div>
+      <div class="modal-body-scroll" id="prices-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: THÊM CÔNG THỨC MỚI -->
+  <div class="modal-backdrop" id="add-recipe-modal" hidden role="dialog" aria-modal="true" aria-labelledby="add-recipe-modal-title">
+    <div class="modal-dialog modal-dialog-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="add-recipe-modal-title">Thêm công thức nấu ăn mới</h3>
+          <p class="modal-subtitle">Lưu thêm món gia truyền Việt Nam hoặc món quốc tế yêu thích vào kho công thức trên máy bạn.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="add-recipe-modal" aria-label="Đóng">×</button>
+      </div>
+      <div class="modal-body-scroll" id="add-recipe-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: HƯỚNG DẪN CÀI ĐẶT APP CHROME / SAFARI -->
+  <div class="modal-backdrop" id="install-modal" hidden role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <h3 id="install-modal-title">Cài đặt Bếp Nhà thành Ứng dụng</h3>
+        <button type="button" class="modal-close" data-close-modal="install-modal" aria-label="Đóng">×</button>
+      </div>
+      <div class="modal-body-scroll" id="install-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: SAO LƯU / KHÔI PHỤC DỮ LIỆU LOCAL -->
+  <div class="modal-backdrop" id="backup-modal" hidden role="dialog" aria-modal="true" aria-labelledby="backup-modal-title">
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <h3 id="backup-modal-title">Sao lưu &amp; Khôi phục dữ liệu cục bộ</h3>
+        <button type="button" class="modal-close" data-close-modal="backup-modal" aria-label="Đóng">×</button>
+      </div>
+      <div class="modal-body-scroll" id="backup-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

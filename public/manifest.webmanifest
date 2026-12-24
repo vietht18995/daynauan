@@ -1,0 +1,64 @@
+{
+  "id": "/",
+  "name": "Bếp Nhà — Dạy Nấu Ăn Việt Nam & Thế Giới",
+  "short_name": "Bếp Nhà",
+  "description": "Cẩm nang dạy nấu ăn món Việt Nam 3 miền và thế giới, quản lý tủ lạnh local, tự động tính định lượng theo số người & số món nấu kèm đơn giá đi chợ.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#FAF7F2",
+  "theme_color": "#C2412D",
+  "lang": "vi",
+  "categories": ["food", "lifestyle", "education"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Thực đơn hôm nay",
+      "short_name": "Thực đơn",
+      "description": "Xem mâm cơm hôm nay và danh sách đi chợ",
+      "url": "/#today",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Tủ lạnh của tôi",
+      "short_name": "Tủ lạnh",
+      "description": "Quản lý thực phẩm đang có trong tủ lạnh",
+      "url": "/#fridge",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Gợi ý từ tủ lạnh",
+      "short_name": "Gợi ý món",
+      "description": "Đề xuất món ngon từ nguyên liệu có sẵn",
+      "url": "/#suggest",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
