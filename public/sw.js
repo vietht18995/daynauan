@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bep-nha-pwa-v2';
+const CACHE_NAME = 'bep-nha-pwa-v3';
 
 const PRECACHE_ASSETS = [
   './',
@@ -24,6 +24,8 @@ const PRECACHE_ASSETS = [
   './assets/cat_soup_canh.jpg',
   './assets/cat_grill_fry.jpg',
   './assets/cat_salad_roll.jpg',
+  './assets/cat_lau_hotpot.jpg',
+  './assets/cat_bbq_nuong.jpg',
 ];
 
 self.addEventListener('install', (event) => {

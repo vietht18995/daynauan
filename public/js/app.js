@@ -1870,11 +1870,12 @@ function openAddRecipeModal() {
     const subtitle = document.getElementById('ar-sub').value.trim() || `Công thức ${name} lưu tại Bếp Nhà`;
 
     const imgByMethod = {
+      lau: './assets/cat_lau_hotpot.jpg',
       kho_rim: './assets/cat_braise_kho.jpg',
       mon_nuoc: './assets/cat_noodle_soup.jpg',
       canh_sup: './assets/cat_soup_canh.jpg',
       xao: './assets/cat_stirfry_veg.jpg',
-      nuong_chien: './assets/cat_grill_fry.jpg',
+      nuong_chien: './assets/cat_bbq_nuong.jpg',
       goi_salad: './assets/cat_salad_roll.jpg',
       com_mi: origin === 'vietnam' ? './assets/cuisine_vietnam.jpg' : './assets/cuisine_world.jpg',
     };
