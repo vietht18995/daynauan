@@ -1588,7 +1588,7 @@ function renderFridgeView() {
   ];
 
   container.innerHTML = `
-    <div class="summary-grid" style="grid-template-columns:repeat(3, minmax(0, 1fr))">
+    <div class="summary-grid summary-grid-3">
       <div class="summary-card">
         <div class="summary-card-label">Thực phẩm đang lưu trong tủ</div>
         <div class="summary-card-value is-green">${fridgeEntries.length} loại</div>
@@ -1962,7 +1962,7 @@ function openAddRecipeModal() {
     wrap.innerHTML = draftIngredients
       .map(
         (row, idx) => `
-      <div style="display:grid;grid-template-columns:1.8fr 0.7fr auto;gap:8px;margin-bottom:8px">
+      <div class="ar-ing-row">
         <select class="select-input" data-ar-ing-id="${idx}">
           ${allIng
             .map(

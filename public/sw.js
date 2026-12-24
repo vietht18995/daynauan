@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bep-nha-pwa-v4';
+const CACHE_NAME = 'bep-nha-pwa-v6';
 
 const PRECACHE_ASSETS = [
   './',
@@ -74,19 +74,30 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (request.mode === 'navigate') {
+  // Navigation, HTML, CSS, JS, Manifest: Network-first so mobile PWA always gets fresh updates immediately, with full offline fallback
+  const isCodeOrDoc =
+    request.mode === 'navigate' ||
+    /\.(html|css|js|webmanifest)$/i.test(url.pathname);
+
+  if (isCodeOrDoc) {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', clone));
+          if (response && response.status === 200) {
+            const clone = response.clone();
+            const cacheKey = request.mode === 'navigate' ? './index.html' : request;
+            caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, clone));
+          }
           return response;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() =>
+          request.mode === 'navigate' ? caches.match('./index.html') : caches.match(request)
+        )
     );
     return;
   }
 
+  // Images & icons: Cache-first with background refresh for instant mobile loading
   event.respondWith(
     caches.match(request).then((cached) => {
       const networkFetch = fetch(request)
